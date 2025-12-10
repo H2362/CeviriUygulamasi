@@ -1,0 +1,53 @@
+﻿<Window x:Class="CeviriUygulamasi.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="MyMemory Çeviri Uygulaması" Height="450" Width="600">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+
+            <Label Content="Kaynak Dil:"/>
+            <ComboBox x:Name="SourceLanguageComboBox" Width="100" SelectedIndex="0">
+                <ComboBoxItem Content="tr"/>
+                <ComboBoxItem Content="en"/>
+                <ComboBoxItem Content="de"/>
+            </ComboBox>
+
+            <TextBlock x:Name="SourceLanguageTextBlock" 
+                       Margin="10,0,10,0" 
+                       VerticalAlignment="Center" 
+                       Text=" " 
+                       Foreground="Gray"/>
+
+            <Label Content="Hedef Dil:"/>
+
+            <ComboBox x:Name="TargetLanguageComboBox" Width="100" SelectedIndex="1">
+                <ComboBoxItem Content="tr"/>
+                <ComboBoxItem Content="en"/>
+                <ComboBoxItem Content="de"/>
+            </ComboBox>
+
+            <Button Content="Çevir" 
+                    x:Name="TranslateButton" 
+                    Click="TranslateButton_Click" 
+                    Margin="20,0,0,0" 
+                    Padding="10,0"/>
+        </StackPanel>
+
+        <TextBox Grid.Row="1" x:Name="SourceTextBox" AcceptsReturn="True" TextWrapping="Wrap"
+                 VerticalScrollBarVisibility="Auto" Margin="0,0,0,10"
+                 ToolTip="Çevrilecek metni buraya girin..."/>
+
+        <TextBox Grid.Row="2" x:Name="TargetTextBox" AcceptsReturn="True" TextWrapping="Wrap"
+                 VerticalScrollBarVisibility="Auto" IsReadOnly="True" Background="#EEEEEE"
+                 ToolTip="Çevrilmiş metin burada görünecektir..."/>
+
+        <TextBlock Grid.Row="3" x:Name="StatusTextBlock" Margin="0,5,0,0" Foreground="Gray"/>
+    </Grid>
+</Window>
